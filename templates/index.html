@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recipe Recommendation</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css">
+    <style>
+       body{
+    background: linear-gradient(135deg,#1f2937,#0f172a,#1e3a8a);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.container {
+    width: 90%;
+    max-width: 1400px;
+    margin: auto;
+    padding: 30px;
+    border-radius: 20px;
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+}
+
+/* title */
+h1{
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+/* form container */
+.form-container {
+    padding: 30px;
+    border-radius: 15px;
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+/* labels */
+label{
+    font-weight: 500;
+}
+
+/* inputs */
+.form-control {
+    border-radius: 8px;
+    border: none;
+    padding: 10px 12px;
+    background: rgba(255,255,255,0.9);
+    transition: all 0.25s ease;
+}
+
+.form-control:focus {
+    border: none;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(59,130,246,0.35);
+    transform: scale(1.02);
+}
+
+/* button */
+.btn-primary {
+    background: linear-gradient(135deg,#3b82f6,#6366f1);
+    border: none;
+    border-radius: 8px;
+    padding: 10px 18px;
+    font-weight: 600;
+    transition: all 0.25s ease;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(59,130,246,0.4);
+}
+
+/* cards */
+.recipe-card {
+    margin-bottom: 25px;
+    border-radius: 15px;
+    overflow: hidden;
+    border: none;
+    background: white;
+    transition: all 0.3s ease;
+}
+
+.recipe-card:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.25);
+}
+
+/* images */
+.recipe-image {
+    height: 200px;
+    object-fit: cover;
+}
+
+/* card body */
+.card-body {
+    padding: 18px;
+}
+
+/* text */
+.card-title{
+    font-weight: 600;
+}
+
+.card-text{
+    color: #555;
+    font-size: 14px;
+}
+
+/* spacing */
+.form-group{
+    margin-bottom: 18px;
+}
+
+h2{
+color : white;
+}
+
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 class="mt-5 text-center" style="color: rgb(184, 156, 156);">Recipe Recommendation System</h1>
+        <div class="form-container">
+            <form method="post" class="mt-4">
+                <div class="form-row">
+                    <div class="form-group col-md-6">
+                        <label for="calories"  style="color: #f6f6f6;">Calories</label>
+                        <input type="number" class="form-control" id="calories" name="calories" step="any" required>
+                    </div>
+                    <div class="form-group col-md-6">
+                        <label for="fat" style="color: #f6f6f6;">Fat</label>
+                        <input type="number" class="form-control" id="fat" name="fat" step="any" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group col-md-6">
+                        <label for="carbohydrates" style="color: #f6f6f6;">Carbohydrates</label>
+                        <input type="number" class="form-control" id="carbohydrates" name="carbohydrates" step="any" required>
+                    </div>
+                    <div class="form-group col-md-6">
+                        <label for="protein" style="color: #f6f6f6;">Protein</label>
+                        <input type="number" class="form-control" id="protein" name="protein" step="any" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group col-md-6">
+                        <label for="cholesterol" style="color: #f6f6f6;">Cholesterol</label>
+                        <input type="number" class="form-control" id="cholesterol" name="cholesterol" step="any" required>
+                    </div>
+                    <div class="form-group col-md-6">
+                        <label for="sodium" style="color: #f6f6f6;">Sodium</label>
+                        <input type="number" class="form-control" id="sodium" name="sodium" step="any" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="fiber" style="color: #f6f6f6;">Fiber</label>
+                    <input type="number" class="form-control" id="fiber" name="fiber" step="any" required>
+                </div>
+                <div class="form-group">
+                    <label for="ingredients" style="color: #f6f6f6;">Ingredients</label>
+                    <input type="text" class="form-control" id="ingredients" name="ingredients" required>
+                </div>
+                <button type="submit" class="btn btn-primary" >Get Recommendations</button>
+            </form>
+        </div>
+
+        {% if recommendations %}
+        <div class="mt-5">
+            <h2>Recommended Recipes</h2>
+            <div class="row">
+                {% for recipe in recommendations %}
+                <div class="col-md-4">
+                    <div class="card recipe-card">
+                        <img class="card-img-top recipe-image" src="" alt="{{ recipe['recipe_name'] }}" data-src="{{ recipe['image_url'] }}" onerror="this.src='https://placehold.co/720x4  05?text=No+Image'">
+                        <div class="card-body">
+                            <h5 class="card-title">{{ recipe['recipe_name'] }}</h5>
+                            <p class="card-text">{{ recipe['ingredients_list'] | truncate(100) }}</p>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+    </div>
+    <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.11.0/umd/popper.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js"></script>
+    <script>
+    document.querySelectorAll('img[data-src]').forEach(function(img) {
+        var timeout = setTimeout(function() {
+            img.src = 'https://placehold.co/720x405?text=No+Image';
+        }, 2000);
+        img.onload = function() { clearTimeout(timeout); };
+        img.onerror = function() { clearTimeout(timeout); this.src = 'https://placehold.co/720x405?text=No+Image'; };
+        img.src = img.dataset.src;
+    });
+    </script>
+</body>
+</html>
